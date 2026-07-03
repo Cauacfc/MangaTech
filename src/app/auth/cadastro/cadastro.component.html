@@ -1,0 +1,108 @@
+<app-navbar></app-navbar>
+
+<main class="mt-form-page">
+  <div class="mt-form-box">
+    <h2>Criar Conta</h2>
+    <p class="mt-form-sub">Cadastre-se gratuitamente e salve seus mangás favoritos</p>
+
+    <!-- Alertas -->
+    <div *ngIf="erroApi" class="mt-alert mt-alert-erro mb-3">
+      <i class="bi bi-exclamation-circle me-2"></i>{{ erroApi }}
+    </div>
+    <div *ngIf="sucesso" class="mt-alert mt-alert-ok mb-3">
+      <i class="bi bi-check-circle me-2"></i>Conta criada! Redirecionando...
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Nome -->
+      <div class="mb-3">
+        <label class="mt-label" for="nome">Nome completo</label>
+        <input
+          id="nome"
+          type="text"
+          class="mt-input form-control"
+          formControlName="nome"
+          placeholder="Ex: Naruto Uzumaki"
+          [class.is-invalid]="f['nome'].invalid && f['nome'].touched">
+        <div class="mt-dica">Use seu nome real. Deve começar com letra maiúscula.</div>
+        <div class="invalid-feedback" style="font-size:11px">
+          O nome deve começar com letra maiúscula.
+        </div>
+      </div>
+
+      <!-- E-mail -->
+      <div class="mb-3">
+        <label class="mt-label" for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          class="mt-input form-control"
+          formControlName="email"
+          placeholder="Ex: seuemail@exemplo.com"
+          [class.is-invalid]="f['email'].invalid && f['email'].touched">
+        <div class="mt-dica">Será usado para acessar sua conta. Nunca compartilhamos seus dados.</div>
+        <div class="invalid-feedback" style="font-size:11px">
+          Informe um endereço de e-mail válido.
+        </div>
+      </div>
+
+      <!-- Senha -->
+      <div class="mb-3">
+        <label class="mt-label" for="senha">Senha</label>
+        <div class="senha-wrap">
+          <input
+            id="senha"
+            [type]="verSenha ? 'text' : 'password'"
+            class="mt-input form-control"
+            formControlName="senha"
+            placeholder="Crie uma senha segura"
+            [class.is-invalid]="f['senha'].invalid && f['senha'].touched"
+            (input)="atualizarForca()">
+          <button type="button" class="btn-ver-senha"
+                  (click)="verSenha = !verSenha"
+                  [title]="verSenha ? 'Ocultar senha' : 'Mostrar senha'">
+            <i class="bi"
+               [class.bi-eye]="!verSenha"
+               [class.bi-eye-slash]="verSenha"></i>
+          </button>
+        </div>
+        <div class="mt-dica">
+          Mínimo 8 caracteres, incluindo:<br>
+          &bull; Pelo menos uma letra maiúscula (A, B, C&hellip;)<br>
+          &bull; Pelo menos um caractere especial (&#64;, #, !, $&hellip;)
+        </div>
+
+        <!-- Barra de força -->
+        <div class="forca-wrap" *ngIf="f['senha'].value">
+          <div class="fb" [class]="classeForca(1)"></div>
+          <div class="fb" [class]="classeForca(2)"></div>
+          <div class="fb" [class]="classeForca(3)"></div>
+          <div class="fb" [class]="classeForca(4)"></div>
+        </div>
+        <div class="forca-label" *ngIf="f['senha'].value">
+          Força: {{ forcaTexto }}
+        </div>
+
+        <div class="invalid-feedback" style="font-size:11px">
+          A senha não atende aos requisitos.
+        </div>
+      </div>
+
+      <hr class="mt-hr">
+
+      <button type="submit" class="mt-submit" [disabled]="carregando || sucesso">
+        <span *ngIf="!carregando">Criar minha conta</span>
+        <span *ngIf="carregando">
+          <span class="spinner-border spinner-border-sm me-2"></span>Criando conta...
+        </span>
+      </button>
+    </form>
+
+    <p class="mt-form-footer">
+      Já tem conta? <a routerLink="/login">Fazer login</a>
+    </p>
+  </div>
+</main>
+
+<footer class="mt-footer">© MangaTech — Senac</footer>

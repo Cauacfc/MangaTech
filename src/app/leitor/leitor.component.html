@@ -1,0 +1,23 @@
+<!-- Barra superior do leitor -->
+<div class="leitor-topbar">
+  <a routerLink="/catalogo" class="btn-voltar">
+    <i class="bi bi-arrow-left me-2"></i>Voltar ao catálogo
+  </a>
+  <span class="leitor-titulo">
+    <i class="bi bi-book-fill me-2"></i>{{ tituloManga }}
+  </span>
+  <a [href]="pdfRaw" download class="btn-download">
+    <i class="bi bi-download me-1"></i>Download
+  </a>
+</div>
+
+<!-- Iframe com o PDF -->
+<div class="leitor-wrapper">
+  <iframe
+    [src]="pdfSrc"
+    class="leitor-iframe"
+    title="Leitor de Mangá"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>

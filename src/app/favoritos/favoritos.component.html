@@ -1,0 +1,74 @@
+<app-navbar></app-navbar>
+
+<section class="py-5 px-4">
+
+  <!-- Cabeçalho -->
+  <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-2">
+    <div>
+      <h2 class="mt-title mb-1">
+        <i class="bi bi-star-fill me-2" style="color:var(--verde)"></i>Meus Favoritos
+      </h2>
+      <p style="color:var(--dim);font-size:13px;margin:0">
+        Olá, <strong style="color:var(--verde)">{{ nomeUsuario }}</strong>!
+        Você tem <strong>{{ favoritos.length }}</strong>
+        {{ favoritos.length === 1 ? 'mangá favorito' : 'mangás favoritos' }}.
+      </p>
+    </div>
+    <a routerLink="/catalogo" class="btn btn-outline-mt">
+      <i class="bi bi-arrow-left me-1"></i>Voltar ao catálogo
+    </a>
+  </div>
+
+  <hr style="border-color:var(--card-brd);margin:18px 0 30px">
+
+  <!-- Loading -->
+  <div *ngIf="carregando" class="text-center py-5">
+    <div class="spinner-border mt-spinner" role="status"></div>
+    <p class="mt-2" style="color:var(--dim);font-size:13px">Buscando favoritos…</p>
+  </div>
+
+  <!-- Vazio -->
+  <div *ngIf="!carregando && favoritos.length === 0" class="mt-fav-vazio">
+    <div class="icon">⭐</div>
+    <p style="font-size:15px">Você ainda não tem mangás favoritos.</p>
+    <a routerLink="/catalogo" class="btn btn-solid-mt mt-3">
+      Explorar catálogo
+    </a>
+  </div>
+
+  <!-- Grade de favoritos -->
+  <div *ngIf="!carregando && favoritos.length > 0" class="row g-4">
+    <div *ngFor="let m of favoritos"
+         class="col-6 col-sm-4 col-md-3 col-xl-2">
+      <div class="mt-fav-card h-100">
+        <div class="mt-fav-capa">
+          <img [src]="m.manga_capa_url" [alt]="m.manga_titulo" loading="lazy">
+        </div>
+        <div class="card-body d-flex flex-column p-3">
+          <p class="mt-fav-titulo mb-1">{{ m.manga_titulo }}</p>
+          <p class="mt-fav-autor mb-2">{{ m.manga_autor }}</p>
+          <span class="mt-badge mb-3">{{ m.manga_categoria }}</span>
+          <div class="mt-auto d-flex flex-column gap-2">
+            <button class="btn-ler-fav w-100" (click)="lerManga(m.manga_titulo)">
+              <i class="bi bi-book me-1"></i>Ler Agora
+            </button>
+            <button
+              class="btn-remover w-100"
+              [disabled]="removendo === m.manga_id"
+              (click)="remover(m.manga_id)">
+              <span *ngIf="removendo !== m.manga_id">
+                <i class="bi bi-heart-break me-1"></i>Remover
+              </span>
+              <span *ngIf="removendo === m.manga_id">
+                <span class="spinner-border spinner-border-sm me-1"></span>Removendo...
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<footer class="mt-footer">© MangaTech — Senac</footer>

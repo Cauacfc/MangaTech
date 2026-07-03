@@ -1,0 +1,70 @@
+<app-navbar></app-navbar>
+
+<main class="mt-form-page">
+  <div class="mt-form-box">
+    <h2>Acessar Conta</h2>
+    <p class="mt-form-sub">Entre com seu e-mail e senha cadastrados</p>
+
+    <!-- Alerta de erro -->
+    <div *ngIf="erroApi" class="mt-alert mt-alert-erro mb-3">
+      <i class="bi bi-exclamation-circle me-2"></i>{{ erroApi }}
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- E-mail -->
+      <div class="mb-3">
+        <label class="mt-label" for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          class="mt-input form-control"
+          formControlName="email"
+          placeholder="seuemail@exemplo.com"
+          [class.is-invalid]="f['email'].invalid && f['email'].touched">
+        <div class="invalid-feedback" style="font-size:11px">
+          Informe um e-mail válido.
+        </div>
+      </div>
+
+      <!-- Senha -->
+      <div class="mb-3">
+        <label class="mt-label" for="senha">Senha</label>
+        <div class="senha-wrap">
+          <input
+            id="senha"
+            [type]="verSenha ? 'text' : 'password'"
+            class="mt-input form-control"
+            formControlName="senha"
+            placeholder="Sua senha"
+            [class.is-invalid]="f['senha'].invalid && f['senha'].touched">
+          <button type="button" class="btn-ver-senha"
+                  (click)="verSenha = !verSenha"
+                  [title]="verSenha ? 'Ocultar senha' : 'Mostrar senha'">
+            <i class="bi"
+               [class.bi-eye]="!verSenha"
+               [class.bi-eye-slash]="verSenha"></i>
+          </button>
+        </div>
+        <div class="invalid-feedback" style="font-size:11px">
+          Informe sua senha.
+        </div>
+      </div>
+
+      <hr class="mt-hr">
+
+      <button type="submit" class="mt-submit" [disabled]="carregando">
+        <span *ngIf="!carregando">Entrar</span>
+        <span *ngIf="carregando">
+          <span class="spinner-border spinner-border-sm me-2"></span>Entrando...
+        </span>
+      </button>
+    </form>
+
+    <p class="mt-form-footer">
+      Não tem conta? <a routerLink="/cadastro">Criar conta grátis</a>
+    </p>
+  </div>
+</main>
+
+<footer class="mt-footer">© MangaTech — Senac</footer>

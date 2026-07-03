@@ -1,0 +1,97 @@
+<app-navbar [mostrarPesquisa]="true"></app-navbar>
+
+<!-- ═══ HERO ═══ -->
+<section class="mt-hero">
+  <h1>Bem-vindo à <span>MangaTech</span></h1>
+  <p>Explore, salve e leia seus mangás favoritos</p>
+  <a routerLink="/catalogo" fragment="catalogo" class="btn btn-solid-mt mt-3">
+    Ver catálogo
+  </a>
+</section>
+
+<!-- ═══ DESTAQUES ═══ -->
+<section class="mt-destaques py-5">
+  <div class="container">
+    <h2 class="mt-title mb-4">🔥 Destaques da Semana</h2>
+
+    <div id="carrosselMT"
+         class="carousel slide mt-carousel-wrap"
+         data-bs-ride="carousel"
+         data-bs-interval="4000">
+
+      <div class="carousel-indicators">
+        <button *ngFor="let s of slides; let i = index"
+                type="button"
+                data-bs-target="#carrosselMT"
+                [attr.data-bs-slide-to]="i"
+                [class.active]="i === 0">
+        </button>
+      </div>
+
+      <div class="carousel-inner">
+        <div *ngFor="let s of slides; let i = index"
+             class="carousel-item"
+             [class.active]="i === 0">
+          <img [src]="s.img" class="d-block w-100" [alt]="s.label">
+          <div class="mt-carousel-caption-custom">
+            <span>{{ s.label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button"
+              data-bs-target="#carrosselMT" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button"
+              data-bs-target="#carrosselMT" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CATÁLOGO ═══ -->
+<section class="py-5 px-4" id="catalogo">
+  <h2 class="mt-title mb-4">📚 Catálogo</h2>
+
+  <!-- Grade de mangás -->
+  <div *ngIf="listaExibida.length > 0; else vazio" class="row g-4">
+    <div *ngFor="let m of listaExibida"
+         class="col-6 col-sm-4 col-md-3 col-xl-2">
+      <div class="manga-card">
+        <div class="manga-cover">
+          <img [src]="m.manga_capa_url" [alt]="m.manga_titulo" loading="lazy">
+        </div>
+        <div class="card-body d-flex flex-column">
+          <p class="card-manga-title mb-1">{{ m.manga_titulo }}</p>
+          <p class="card-manga-autor mb-2">{{ m.manga_autor }}</p>
+          <span class="badge-cat mb-3">{{ m.manga_categoria }}</span>
+          <div class="d-flex gap-1 mt-auto">
+            <button class="btn-ler flex-grow-1" (click)="lerManga(m.manga_titulo)">
+              <i class="bi bi-book me-1"></i>Ler Agora
+            </button>
+            <button
+              class="btn-fav"
+              [class.ativo]="isFav(m.manga_id)"
+              [title]="isFav(m.manga_id) ? 'Remover dos favoritos' : 'Adicionar aos favoritos'"
+              (click)="toggleFav(m)">
+              <i class="bi"
+                 [class.bi-heart-fill]="isFav(m.manga_id)"
+                 [class.bi-heart]="!isFav(m.manga_id)"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sem resultados -->
+  <ng-template #vazio>
+    <p class="text-center py-5" style="color:var(--dim)">
+      Nenhum mangá encontrado 😕
+    </p>
+  </ng-template>
+</section>
+
+<footer class="mt-footer">© MangaTech — Senac</footer>

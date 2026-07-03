@@ -1,0 +1,85 @@
+<nav class="navbar navbar-expand-lg navbar-dark mt-nav sticky-top">
+  <div class="container-fluid px-4">
+
+    <a class="navbar-brand mt-brand" routerLink="/catalogo">Manga<span>Tech</span></a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMT">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMT">
+
+      <!-- Pesquisa (só no catálogo) -->
+      <div *ngIf="mostrarPesquisa"
+           class="mt-search input-group ms-auto me-3"
+           style="max-width:270px;">
+        <input class="form-control"
+               type="text"
+               [(ngModel)]="termoPesquisa"
+               placeholder="Pesquisar mangá…"
+               (input)="onPesquisa()">
+        <button class="btn-buscar btn" type="button">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+      <div *ngIf="!mostrarPesquisa" class="ms-auto"></div>
+
+      <ul class="navbar-nav align-items-center gap-2">
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/catalogo"
+             routerLinkActive="active">Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Catálogo
+          </a>
+          <ul class="dropdown-menu mt-dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/catalogo" [queryParams]="{cat:'Ação'}">Ação</a></li>
+            <li><a class="dropdown-item" routerLink="/catalogo" [queryParams]="{cat:'Terror'}">Terror</a></li>
+            <li><a class="dropdown-item" routerLink="/catalogo" [queryParams]="{cat:'Shonen'}">Shonen</a></li>
+            <li><a class="dropdown-item" routerLink="/catalogo" [queryParams]="{cat:'Seinen'}">Seinen</a></li>
+          </ul>
+        </li>
+
+        <!-- Logado -->
+        <ng-container *ngIf="auth.isLoggedIn()">
+          <li class="nav-item">
+            <span class="mt-user-pill">
+              <i class="bi bi-person-fill me-1"></i>{{ primeiroNome }}
+            </span>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-outline-mt" routerLink="/favoritos">
+              <i class="bi bi-star-fill me-1"></i>Favoritos
+            </a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-solid-mt" (click)="auth.logout()">
+              <i class="bi bi-box-arrow-right me-1"></i>Sair
+            </button>
+          </li>
+        </ng-container>
+
+        <!-- Não logado -->
+        <ng-container *ngIf="!auth.isLoggedIn()">
+          <li class="nav-item">
+            <a class="btn btn-outline-mt" routerLink="/favoritos">
+              <i class="bi bi-star-fill me-1"></i>Favoritos
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-outline-mt" routerLink="/login">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-solid-mt" routerLink="/cadastro">Cadastro</a>
+          </li>
+        </ng-container>
+
+      </ul>
+    </div>
+  </div>
+</nav>
